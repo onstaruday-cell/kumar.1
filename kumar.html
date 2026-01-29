@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Portfolio | Uday Kumar</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= GLOBAL ================= */
+    :root{
+      --bg:#0f172a;
+      --card:#111827;
+      --primary:#6366f1;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    section{
+      padding:80px 8%;
+    }
+
+    h1,h2,h3{
+      font-weight:700;
+    }
+
+    .btn{
+      background:var(--primary);
+      border:none;
+      padding:12px 26px;
+      border-radius:30px;
+      color:white;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+    }
+
+    /* ================= NAVBAR ================= */
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 8%;
+      background:rgba(15,23,42,0.8);
+      backdrop-filter:blur(8px);
+      z-index:1000;
+    }
+
+    nav ul{
+      display:flex;
+      gap:28px;
+      list-style:none;
+    }
+
+    nav a{
+      color:var(--text);
+      text-decoration:none;
+      font-size:14px;
+    }
+
+    nav a:hover{
+      color:var(--primary);
+    }
+
+    /* ================= HERO ================= */
+    .hero{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .typing{
+      color:var(--primary);
+      font-size:22px;
+      font-weight:600;
+      height:28px;
+    }
+
+    /* ================= ABOUT ================= */
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 8px 20px rgba(0,0,0,.4);
+    }
+
+    /* ================= SKILLS ================= */
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .bar{
+      height:8px;
+      background:#222;
+      border-radius:10px;
+      overflow:hidden;
+      margin-top:10px;
+    }
+
+    .progress{
+      height:100%;
+      background:var(--primary);
+      width:0;
+      transition:2s;
+    }
+
+    /* ================= PROJECTS ================= */
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .project{
+      background:var(--card);
+      padding:20px;
+      border-radius:20px;
+      transition:.3s;
+    }
+
+    .project:hover{
+      transform:translateY(-10px);
+    }
+
+    /* ================= CONTACT ================= */
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      max-width:500px;
+    }
+
+    input, textarea{
+      padding:12px;
+      border-radius:10px;
+      border:none;
+    }
+
+    footer{
+      text-align:center;
+      padding:20px;
+      color:var(--muted);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media(max-width:800px){
+      .about-grid{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h3>Portfolio</h3>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <h1>Hi, I'm Uday Kumar 👋</h1>
+    <div class="typing"></div>
+    <button class="btn" onclick="document.querySelector('#contact').scrollIntoView()">Hire Me</button>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-grid">
+      <div class="card">
+        <p>
+          I am a passionate developer who builds websites, apps and software solutions. I enjoy learning new technologies and solving real-world problems.
+        </p>
+      </div>
+      <div class="card">
+        <p>
+          📍 India <br>
+          🎓 Student & Developer <br>
+          💡 Interested in Web + Mobile Development
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+
+      <div class="card">
+        HTML
+        <div class="bar"><div class="progress" data-width="95%"></div></div>
+      </div>
+
+      <div class="card">
+        CSS
+        <div class="bar"><div class="progress" data-width="90%"></div></div>
+      </div>
+
+      <div class="card">
+        JavaScript
+        <div class="bar"><div class="progress" data-width="85%"></div></div>
+      </div>
+
+      <div class="card">
+        Flutter
+        <div class="bar"><div class="progress" data-width="80%"></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project">
+        <h3>Blood Bank App</h3>
+        <p>App to connect donors and hospitals efficiently.</p>
+      </div>
+
+      <div class="project">
+        <h3>E-Commerce Website</h3>
+        <p>Online shopping website using HTML, CSS, JS.</p>
+      </div>
+
+      <div class="project">
+        <h3>Portfolio Site</h3>
+        <p>Modern responsive personal portfolio.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="event.preventDefault(); alert('Message Sent Successfully!');">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Message"></textarea>
+      <button class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2026 Uday Kumar | All Rights Reserved
+  </footer>
+
+  <!-- ================= JS ================= -->
+  <script>
+
+    /* Typing effect */
+    const texts = ["Web Developer", "App Developer", "Student", "Problem Solver"];
+    let count = 0, index = 0, current = '', letter = '';
+
+    (function type(){
+      if(count === texts.length) count = 0;
+      current = texts[count];
+      letter = current.slice(0, ++index);
+      document.querySelector('.typing').textContent = letter;
+      if(letter.length === current.length){
+        count++; index = 0;
+        setTimeout(type, 1000);
+      } else {
+        setTimeout(type, 80);
+      }
+    })();
+
+    /* Skill bar animation */
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.progress').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    });
+
+  </script>
+
+</body>
+</html>
